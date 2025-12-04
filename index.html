@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Live Dashboard</h1>
+
+  <table border="1" id="table" style="border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th>From</th>
+        <th>Date</th>
+        <th>Item Name</th>
+        <th>Issues</th>
+        <th>Arrivals</th>
+        <th>Person</th>
+        <th>Remarks</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+
+  <script>
+    async function update() {
+      let res = await fetch("http://localhost:8000/data");
+      let rows = await res.json();
+
+      let tbody = document.getElementById("table-body");
+      tbody.innerHTML = ""; // clear old rows
+
+      rows.forEach(r => {
+        let tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r["From"]}</td>
+          <td>${r["Date"]}</td>
+          <td>${r["Item Name"]}</td>
+          <td>${r["Issues"]}</td>
+          <td>${r["Arrivals"]}</td>
+          <td>${r["Person"]}</td>
+          <td>${r["Remarks"]}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    update(); // <---- runs only once on page load
+  </script>
+</body>
+</html>
