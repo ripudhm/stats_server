@@ -15,6 +15,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def root():
+    return FileResponse("index.html")  # make sure index.html is in the same folder
+
 @app.get("/data")
 def get_data():
     df = pd.read_csv("ribbon_data.csv")      # CSV must be in same folder as server.py
@@ -27,4 +31,5 @@ if __name__ == "__main__":
 
     port = int(os.environ.get("PORT", 8000))
     uvicorn.run(app, host="0.0.0.0", port=port)
+
 
